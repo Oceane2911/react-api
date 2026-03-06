@@ -1,70 +1,50 @@
-# Getting Started with Create React App
+# Exercice React — Auth & Données privées
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Contexte
 
-## Available Scripts
+Tu vas construire une mini application React avec un système d'authentification.  
+Tu utiliseras l'API publique **[DummyJSON](https://dummyjson.com)** — consulte sa documentation pour trouver les endpoints dont tu as besoin.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Compte de test
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+username : emilys  
+password : emilyspass
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Partie 1 — Appels API
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+L'objectif ici est uniquement de pratiquer `async/await` avec `fetch`. Pas de store, pas de Context — garde tout en local dans tes composants.
 
-### `npm run build`
+### Fonctionnalités attendues
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Un formulaire de connexion qui appelle l'API et affiche le token reçu
+- Une page qui récupère et affiche le profil de l'utilisateur connecté
+- Une page qui récupère et affiche une liste de produits
+- Gérer les états de chargement et les erreurs sur chaque appel
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+> 💡 Pour l'instant, tu peux passer le token manuellement d'un composant à l'autre via les props.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Partie 2 — Ajout du Context
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Maintenant que les appels API fonctionnent, centralise le token dans un **Context React** pour ne plus avoir à le passer en props.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Ce qui change
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Crée un Context qui stocke le token et expose des fonctions `login` / `logout`
+- Les pages protégées ne sont accessibles que si le token existe, sinon redirection vers le login
+- Le bouton de déconnexion vide le Context et redirige
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Bonus
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Persister le token pour survivre au refresh de la page
+- Gérer le cas où le token est expiré (réponse 401)
+- Créer un hook personnalisé qui centralise la logique d'appel API avec token
